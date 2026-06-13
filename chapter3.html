@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="readMale()">🔊 Male Voice</button>
+<button onclick="readFemale()">🔊 Female Voice</button>
+<button onclick="speechSynthesis.cancel()">⏹ Stop</button>
+
+
+
+
+
+<script>
+function readMale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("male")
+    ) || voices[0];
+
+    speechSynthesis.speak(speech);
+}
+
+function readFemale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("female")
+    ) || voices[1];
+
+    speechSynthesis.speak(speech);
+}
+</script>
+<div id="story"><h1><i>Chapter 3</i></h1>
+
+The Breakup
+<br><br>
+I met Kimly after school.
+
+She could tell that something was wrong.
+
+"Bismarke, what happened?" she asked.
+
+I took a deep breath.
+<br><br>
+"Kimly, I think we should end our relationship."
+
+She looked at me in silence.
+
+At first she thought I was joking.
+
+Then she realized I was serious.
+<br><br>
+Tears filled her eyes.
+
+"Is it because of Isabella?" she asked.
+
+I could not answer.
+
+That answer was enough.
+
+Kimly walked away crying.
+
+I stood there feeling guilty.
+<br><br>
+I knew I had broken her heart.
+
+</div>
+<style>
+    h1{
+        text-align: center;
+        font-size: 60px;
+    }
+    button{
+        margin: 50px;
+        bottom: 0;
+    }
+    
+        
+body {
+  background-image: url("1.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: white;
+}
+</style>
+<button><a href="chapter 4.html">Chapter 4</a></button>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="readMale()">🔊 Male Voice</button>
+<button onclick="readFemale()">🔊 Female Voice</button>
+<button onclick="speechSynthesis.cancel()">⏹ Stop</button>
+
+
+
+
+
+<script>
+function readMale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("male")
+    ) || voices[0];
+
+    speechSynthesis.speak(speech);
+}
+
+function readFemale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("female")
+    ) || voices[1];
+
+    speechSynthesis.speak(speech);
+}
+</script>
+<div id="story">
+    <h1><i>Chapter 2</i></h1>
+
+The Difficult Decision
+<br><br>
+For many days I thought about what to do.
+
+Kimly was a good person and she had always supported me. But I could not stop thinking about Isabella.
+
+One afternoon I sat under a tree with my friends.
+
+"What is wrong with you?" asked Bonzali.
+
+"You look like somebody who lost his lottery ticket," said 45 Bodge.
+
+Everybody laughed.
+<br><br>
+I finally told them about my feelings for Isabella.
+
+Andy Tall was shocked.
+
+Andy Short almost fell off the bench.
+<br><br>
+Len See smiled and said, "I knew it already."
+
+After thinking for a long time, I decided to tell Kimly the truth.
+
+It was one of the hardest decisions of my life.
+</div>
+<style>
+    h1{
+        text-align: center;
+        font-size: 60px;
+    }
+    button{
+        margin: 50px;
+        bottom: 0;
+    }
+    
+        
+body {
+  background-image: url("t.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: black;
+}
+</style>
+<button>
+    <a href="chapter3.html">chapter3</a>
+</button>
+</body>
+</html>

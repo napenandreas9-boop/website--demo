@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="kimly.png" alt="" width="">
+   <i> <h1>Chapter 1 
+    </h1></i>
+<div id="story">
+How It All Started
+
+My name is Bismarke. I was a student and I had a girlfriend called Kimly. We had been together for a long time and everybody knew us as a couple.
+
+One day, while I was walking through the school compound with my friends 45 Bodge, Bonzali, Andy Tall, Andy Short, Trap Cee, Molreblay and Len See, I saw a beautiful girl. Her name was Isabella.
+<br><br>
+Isabella was from Ghana but she lived in the United States. She was very intelligent and friendly. Many students liked talking to her.
+
+As days passed, I found myself spending more time with Isabella. We talked after class and shared many things about our lives. I started developing feelings for her.
+
+I knew I was still with Kimly, but my heart was slowly changing.
+
+That was the beginning of everything.
+
+
+
+
+
+
+</div>
+<button onclick="readMale()">🔊 Male Voice</button>
+
+<button onclick="readFemale()">🔊 Female Voice</button>
+<button onclick="speechSynthesis.cancel()">⏹ Stop</button>
+
+
+
+
+
+<script>
+function readMale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("male")
+    ) || voices[0];
+
+    speechSynthesis.speak(speech);
+}
+
+function readFemale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("female")
+    ) || voices[1];
+
+    speechSynthesis.speak(speech);
+}
+</script>
+<button>
+    <a href="chapter 2.html"><i>Chapter 2</i></a>
+</button>
+<style>
+    h1{
+        text-align: center;
+        font-size: 60px;
+    }
+    button{
+        margin: 50px;
+        bottom: 0;
+    }
+    
+        
+body {
+  background-image: url("kimly.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: white;
+}
+</style>
+    
+</style>
+</body>
+</html>

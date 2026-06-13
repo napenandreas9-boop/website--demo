@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="readMale()">🔊 Male Voice</button>
+<button onclick="readFemale()">🔊 Female Voice</button>
+<button onclick="speechSynthesis.cancel()">⏹ Stop</button>
+
+
+
+
+
+<script>
+function readMale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("male")
+    ) || voices[0];
+
+    speechSynthesis.speak(speech);
+}
+
+function readFemale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("female")
+    ) || voices[1];
+
+    speechSynthesis.speak(speech);
+}
+</script>
+<div id="story"><h1><i>Chapter 5</i></h1>
+
+Trouble Begins
+<br><br>
+
+One morning, Len See arrived with shocking news.
+
+"Have you heard what people are saying?" he asked.
+
+"No," I replied.
+
+"There are rumors all over campus."
+<br><br>
+Soon everybody was talking.
+
+Some students supported me.
+<br><br>
+Others supported Kimly.
+
+The school became divided into groups.
+
+Kimly stopped talking to me completely.
+
+Isabella started feeling uncomfortable because people kept mentioning her name.
+<br><br>
+What began as a simple relationship was turning into something much bigger.
+
+And that was only the beginning of the story.</div>
+<style>
+    h1{
+        text-align: center;
+        font-size: 60px;
+    }
+    button{
+        margin: 50px;
+        bottom: 0;
+    }
+    
+        
+body {
+  background-image: url("kk.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: white;
+}
+</style>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="readMale()">🔊 Male Voice</button>
+<button onclick="readFemale()">🔊 Female Voice</button>
+<button onclick="speechSynthesis.cancel()">⏹ Stop</button>
+
+
+
+
+
+<script>
+function readMale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("male")
+    ) || voices[0];
+
+    speechSynthesis.speak(speech);
+}
+
+function readFemale() {
+    let text = document.getElementById("story").innerText;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    let voices = speechSynthesis.getVoices();
+
+    speech.voice = voices.find(v =>
+        v.name.toLowerCase().includes("female")
+    ) || voices[1];
+
+    speechSynthesis.speak(speech);
+}
+</script>
+<div id="story"><h1><i>
+Chapter 4</i></h1>
+
+New Love
+<br><br>
+A few weeks later, Isabella and I became very close.
+
+We spent time together after classes and talked almost every day.
+
+My friends would not stop teasing me.
+<br><br>
+Whenever Isabella appeared, Bonzali would start singing love songs.
+
+Trap Cee would make funny comments.
+
+45 Bodge would tell everyone that he was the one who introduced us.
+
+Even though I was happy, I still felt bad about how things ended with Kimly.
+<br><br>
+I hoped that one day she would forgive me.
+
+Unfortunately, things were about to become more complicated.</div>
+<style>
+    h1{
+        text-align: center;
+        font-size: 60px;
+    }
+    button{
+        margin: 50px;
+        bottom: 0;
+    }
+    
+        
+body {
+  background-image: url("2.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: white;
+}
+</style>
+<button><a href="chapter 5.html"><i>Chapter 5</i></a></button>
+</body>
+</html>
